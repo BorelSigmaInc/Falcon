@@ -1,0 +1,9 @@
+---
+description: Falcon project-wide rules
+globs: ["**/*"]
+alwaysApply: true
+---
+# Falcon
+GitHub-native thin-client cloud programming. Compute on Hetzner; clients are browsers.
+Demo workload: hybrid Max-Cut (CPU + GPU OpenCL + QPU/QAOA).
+No passwords. Secrets via env only.

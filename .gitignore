@@ -20,3 +20,7 @@ infra/**/*.tfstate*
 !*.tfvars.example
 tmp/
 .vercel/
+.vercel
+.env*
+.venv/
+apps/web/.next/

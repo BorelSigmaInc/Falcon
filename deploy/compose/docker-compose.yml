@@ -1,0 +1,36 @@
+services:
+  api:
+    image: node:22-bookworm
+    working_dir: /app
+    volumes:
+      - ../../:/app
+    command: bash -lc "corepack enable && pnpm install && pnpm --filter @falcon/api dev"
+    environment:
+      PORT: 4000
+      SOLVER_URL: http://solver:4500
+    ports:
+      - "4000:4000"
+    depends_on:
+      - solver
+
+  web:
+    image: node:22-bookworm
+    working_dir: /app
+    volumes:
+      - ../../:/app
+    command: bash -lc "corepack enable && pnpm install && pnpm --filter @falcon/web dev"
+    environment:
+      API_PUBLIC_URL: http://api:4000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+  solver:
+    image: python:3.12-slim
+    working_dir: /app/apps/solver
+    volumes:
+      - ../../:/app
+    command: bash -lc "pip install -r requirements.txt && uvicorn falcon_solver.main:app --host 0.0.0.0 --port 4500"
+    ports:
+      - "4500:4500"

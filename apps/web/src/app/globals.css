@@ -1,0 +1,138 @@
+:root {
+  --bg: #0b0f14;
+  --panel: #121821;
+  --ink: #e8eef7;
+  --muted: #8b9bb0;
+  --line: #243041;
+  --cpu: #5ec8ff;
+  --gpu: #7dffb3;
+  --qpu: #ffb86b;
+  --win: #f2f7ff;
+  --accent: #d6e4ff;
+  --danger: #ff7b7b;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #1a2740 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #14251d 0%, transparent 50%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+main {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.lede {
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  margin: 0.75rem 0 1.75rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .grid.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid.two {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.panel {
+  background: color-mix(in srgb, var(--panel) 92%, black);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 1.1rem 1.15rem;
+}
+
+.panel h2,
+.panel h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+
+button {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: linear-gradient(180deg, #2a3548, #1a2230);
+  color: var(--ink);
+  padding: 0.7rem 1.1rem;
+  font: 600 0.95rem var(--font-body);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.lane-cpu {
+  border-top: 3px solid var(--cpu);
+}
+.lane-gpu {
+  border-top: 3px solid var(--gpu);
+}
+.lane-qpu {
+  border-top: 3px solid var(--qpu);
+}
+
+.score {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin: 0.4rem 0;
+}
+
+.winner {
+  border: 1px solid var(--win);
+  background: linear-gradient(180deg, #1c2433, #121821);
+}
+
+ul.tight {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+}

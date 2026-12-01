@@ -1,0 +1,13 @@
+{
+  "name": "falcon",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @falcon/api --filter @falcon/web run dev",
+    "build": "pnpm -r --filter @falcon/shared --filter @falcon/api --filter @falcon/web run build",
+    "solve": "pnpm --filter @falcon/api run solve-demo",
+    "solver:install": "cd apps/solver && python3.12 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -r requirements.txt",
+    "solver:run": "cd apps/solver && .venv/bin/uvicorn falcon_solver.main:app --host 127.0.0.1 --port 4500"
+  }
+}
