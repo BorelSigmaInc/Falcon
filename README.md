@@ -4,23 +4,27 @@ GitHub-native thin-client cloud programming environment.
 
 Users sign in with **GitHub**, work from a basic laptop/browser, and run heavy workloads on **Hetzner**.
 
-## Related projects
+## Confirmed infrastructure (bootstrap)
 
-| Role | Name | URL |
-|------|------|-----|
-| This repo (public) | `BorelSigmaInc/Falcon` | https://github.com/BorelSigmaInc/Falcon |
-| Website (main) | `BorelSigmaInc/backetthowe` | https://github.com/BorelSigmaInc/backetthowe |
-| Portfolio page (after approval) | Backett Howe | https://www.backetthowe.com/portfolio/falcon |
-| Vercel project | `falcon` (Borel Sigma) | _(linked after first deploy)_ |
-| Backend host | Hetzner `q-dit-main` | `46.224.200.113` — dedicated Falcon API port **4400** |
+| Resource | Name / value |
+|----------|----------------|
+| GitHub repo (public, dedicated) | https://github.com/BorelSigmaInc/Falcon |
+| GitHub SSH | `git@github.com:BorelSigmaInc/Falcon.git` |
+| Vercel team | `borel-sigma` (Borel Sigma) |
+| Vercel project | `falcon` — id `prj_uSfdismxXVsPsld4FVRZ1sOgUd2T` |
+| Vercel ↔ GitHub | Connected to `BorelSigmaInc/Falcon` |
+| Website GitHub (main) | https://github.com/BorelSigmaInc/backetthowe |
+| Website Vercel | `backetthowe` — https://www.backetthowe.uk / https://www.backetthowe.com |
+| Portfolio page (pending your approval) | https://www.backetthowe.com/portfolio/falcon |
+| Hetzner server | `q-dit-main` (CPX62, 32 GB) — `46.224.200.113` |
+| Falcon API port | **4400** (ufw open, bootstrap health live) |
+| Backend health | http://46.224.200.113:4400/ |
+| Server path | `/opt/falcon` |
 
-## Status
+## Separation
 
-Infrastructure bootstrap in progress. Application stack lands next (local test → approve → deploy).
+Falcon is an **independent public repo** and **independent Vercel project**, separate from `BorelSigmaInc/backetthowe`. The website will link to Falcon at `/portfolio/falcon` after you approve deployment.
 
-## Stack (planned)
+## Next
 
-- `apps/web` — Next.js thin client (Vercel)
-- `apps/api` — NestJS control plane (Hetzner :4400)
-- `apps/agent` — Go worker agent (Hetzner, microVM/Docker sandboxes)
-- GitHub App auth only — no passwords
+Build + local-test the full stack (api / web / agent), then deploy backend to Hetzner `:4400` and frontend to Vercel `falcon`, then add the portfolio page on approval.
