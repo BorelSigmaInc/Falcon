@@ -79,7 +79,7 @@ def _maxcut_qaoa(p: int = 2, shots: int = 2048, seed: int = 11) -> tuple[int, fl
             best_val = v
             best_mask = m
 
-    backend = "qiskit-aer (QPU lane / quantum circuit simulator)"
+    backend = "circuit method · QAOA p=2"
     return best_mask, best_val, backend
 
 
@@ -97,5 +97,5 @@ def solve_qpu() -> dict:
         "partition": partition_from_mask(mask),
         "elapsed_ms": round(ms, 3),
         "optimal": False,
-        "notes": "QAOA p=2 Max-Cut Ising; Aer simulates the QPU circuit path.",
+        "notes": "QAOA depth p=2 on the Max-Cut Ising Hamiltonian via a circuit method.",
     }

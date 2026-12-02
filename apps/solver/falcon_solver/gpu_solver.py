@@ -124,5 +124,5 @@ def solve_gpu(batch_size: int = 65536, rounds: int = 4, seed: int = 42) -> dict:
         "samples": batch_size * rounds,
         "elapsed_ms": round(ms, 3),
         "optimal": False,
-        "notes": "OpenCL batch scoring on GPU + local-search polish.",
+        "notes": "Batch cut evaluation on a parallel device, followed by local search.",
     }

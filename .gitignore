@@ -13,6 +13,8 @@ coverage/
 .DS_Store
 .idea/
 .vscode/
+__pycache__/
+*.py[cod]
 apps/agent/bin/
 infra/**/.terraform/
 infra/**/*.tfstate*

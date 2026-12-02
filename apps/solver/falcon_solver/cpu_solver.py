@@ -50,7 +50,7 @@ def solve_cpu() -> dict:
     ms = (time.perf_counter() - t0) * 1000
     return {
         "device": "cpu",
-        "backend": "exact+greedy",
+        "backend": "classical · exact enumeration + greedy baseline",
         "cut_value": exact_val,
         "bitstring": bits_from_mask(exact_mask),
         "partition": partition_from_mask(exact_mask),
@@ -58,5 +58,5 @@ def solve_cpu() -> dict:
         "greedy_bitstring": bits_from_mask(greedy_mask),
         "elapsed_ms": round(ms, 3),
         "optimal": True,
-        "notes": "Exact enumeration establishes ground truth for falcon-demo-v1.",
+        "notes": "Exhaustive search over 2^(n−1) masks fixes the optimum for this instance.",
     }
