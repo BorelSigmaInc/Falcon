@@ -257,15 +257,16 @@ export function SolveStudio() {
       if (!r.ok) throw new Error(await r.text());
       const body = (await r.json()) as SolveResponse;
       setResult(body);
-      if (body.requirements) {
+      const solvedRequirements = body.requirements;
+      if (solvedRequirements) {
         setProblem((prev) =>
           prev
             ? {
                 ...prev,
                 n: body.n,
-                requirements: body.requirements,
-                layman: body.requirements.summary,
-                objective: body.requirements.objective,
+                requirements: solvedRequirements,
+                layman: solvedRequirements.summary,
+                objective: solvedRequirements.objective,
               }
             : prev,
         );
